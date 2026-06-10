@@ -34,13 +34,12 @@ const searchKeyword = ref('')
 // 取得最新伺服器資料
 const fetchRecords = async () => {
     try {
-        const response = await fetch('/api/records')
-        if (response.ok) {
-            allRecords.value = await response.json()
-        }
+        // 改用 LocalStorage 取代 fetch('/api/records')
+        const records = JSON.parse(localStorage.getItem('price_records') || '[]')
+        allRecords.value = records
     } catch (err) {
         console.error('取得資料失敗:', err)
-        alert('取得資料失敗，請確認伺服器是否啟動。')
+        alert('取得資料失敗。')
     }
 }
 

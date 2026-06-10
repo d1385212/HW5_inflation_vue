@@ -107,15 +107,15 @@ const historyTracker = computed(() => {
 const deleteRecord = async (id) => {
     if (!confirm('確定要刪除這筆紀錄嗎？')) return
     try {
-        const response = await fetch(`/api/records/${id}`, { method: 'DELETE' })
-        if (response.ok) {
-            alert('已成功刪除該筆紀錄')
-            emit('refresh')
-        } else {
-            alert('刪除失敗 (伺服器錯誤)')
-        }
+        // 改用 LocalStorage 刪除，取代 fetch DELETE
+        const records = JSON.parse(localStorage.getItem('price_records') || '[]')
+        const updated = records.filter(r => r.id !== id)
+        localStorage.setItem('price_records', JSON.stringify(updated))
+        
+        alert('已成功刪除該筆紀錄')
+        emit('refresh')
     } catch (error) {
-         alert('網路連線異常，無法刪除')
+         alert('刪除時發生錯誤')
     }
 }
 </script>

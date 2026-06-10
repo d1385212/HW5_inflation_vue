@@ -28,31 +28,25 @@ const price = ref('')
 
 const submitForm = async () => {
     try {
-        const response = await fetch('/api/insert', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                date: date.value, 
-                item_name: itemName.value, 
-                price: price.value 
-            })
+        // 改用 LocalStorage 儲存，取代 fetch('/api/insert')
+        const records = JSON.parse(localStorage.getItem('price_records') || '[]')
+        records.push({
+            id: Date.now(), // 用時間戳當作假 ID
+            date: date.value, 
+            item_name: itemName.value, 
+            price: price.value 
         })
+        localStorage.setItem('price_records', JSON.stringify(records))
 
-        const message = await response.text()
-        
-        if (response.ok) {
-            alert(message)
-            // 將表單歸零
-            date.value = ''
-            itemName.value = ''
-            price.value = ''
-            // 呼叫父層重抓資料
-            emit('refresh')
-        } else {
-            alert(`新增失敗: ${message}`)
-        }
+        alert('新增成功')
+        // 將表單歸零
+        date.value = ''
+        itemName.value = ''
+        price.value = ''
+        // 呼叫父層重抓資料
+        emit('refresh')
     } catch (err) {
-        alert('伺服器連線錯誤！')
+        alert('儲存失敗！')
     }
 }
 </script>

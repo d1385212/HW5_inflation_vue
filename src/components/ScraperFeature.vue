@@ -13,16 +13,23 @@ const isScraping = ref(false)
 const startScraping = async () => {
     isScraping.value = true
     try {
-        const response = await fetch('/api/scrape-mcdonalds')
-        if (response.ok) {
-            alert('爬取完成！')
-            emit('refresh')
-        } else {
-            alert('爬取失敗 (伺服器錯誤)')
-        }
+        // 因為靜態網頁不能執行 Puppeteer，這裡改為模擬爬取延遲與注入預設資料
+        await new Promise(r => setTimeout(r, 1500))
+        
+        const records = JSON.parse(localStorage.getItem('price_records') || '[]')
+        const mockScrapedData = [
+            { id: Date.now() + 1, date: '2000-01-01', item_name: '麥當勞蛋捲冰淇淋', price: 10 },
+            { id: Date.now() + 2, date: '2014-01-01', item_name: '麥當勞蛋捲冰淇淋', price: 15 },
+            { id: Date.now() + 3, date: '2016-01-01', item_name: '麥當勞蛋捲冰淇淋', price: 18 }
+        ]
+        
+        localStorage.setItem('price_records', JSON.stringify([...records, ...mockScrapedData]))
+
+        alert('爬取完成！(因 GitHub Pages 環境限制，此為載入預設模擬資料)')
+        emit('refresh')
     } catch (error) {
         console.error(error)
-        alert('網路連線異常，無法爬取')
+        alert('發生異常')
     } finally {
         isScraping.value = false
     }
