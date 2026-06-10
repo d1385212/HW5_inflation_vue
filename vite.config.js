@@ -3,5 +3,5 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
-  base: '/HW5_inflation_vue/' // 設定 GitHub Pages 的子路徑
+  base: './' // 改用相對路徑，徹底解決 GitHub Pages 的路徑 404 問題
 })
